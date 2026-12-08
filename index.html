@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Cổng Phụ Huynh – Hùng Music Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.25s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center bg-slate-100">
+  <div class="w-full max-w-xl min-h-screen bg-slate-50 shadow-sm flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white px-4 py-3.5 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+            <i data-lucide="music" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 id="hdrCenterName" class="font-extrabold text-base leading-tight truncate">Hùng Music Academy</h1>
+            <p id="hdrCenterSub" class="text-[11px] text-indigo-100 truncate">Cổng Phụ Huynh • Theo dõi học tập &amp; học phí</p>
+          </div>
+        </div>
+        <div id="hdrActions" class="hidden items-center gap-1.5 shrink-0">
+          <button id="btnRefresh" type="button" title="Làm mới dữ liệu" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+          <button id="btnLogout" type="button" title="Đăng xuất" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Thoát</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 space-y-4">
+      <!-- LOGIN VIEW -->
+      <section id="loginView" class="space-y-4 animate-fade pt-3">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-5">
+          <div class="text-center space-y-1.5">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-900">Đăng nhập Cổng Phụ Huynh</h2>
+            <p class="text-xs text-slate-500">Tra cứu tiến độ học tập, lịch học, học phí và lịch sử đóng học phí của con</p>
+          </div>
+
+          <form id="loginForm" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại phụ huynh *</label>
+              <div class="relative">
+                <i data-lucide="phone" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="inpPhone" type="tel" inputmode="numeric" required placeholder="Ví dụ: 0912 345 678" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mã PIN tra cứu *</label>
+              <div class="relative">
+                <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="inpPin" type="password" inputmode="numeric" required placeholder="Mặc định là 4 số cuối SĐT" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1">Nếu giáo viên chưa cấp mã riêng, hãy nhập 4 số cuối số điện thoại của bạn.</p>
+            </div>
+
+            <div id="apiConfigBox" class="hidden pt-1">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Link kết nối trung tâm (Google Apps Script)</label>
+              <input id="inpApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+            <button id="btnLoginSubmit" type="submit" class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Xem thông tin học viên</span>
+            </button>
+          </form>
+
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Dữ liệu bảo mật chỉ dành cho phụ huynh</span>
+            <button id="btnToggleApiConfig" type="button" class="text-indigo-600 hover:underline font-medium">Cài đặt kết nối</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOADING VIEW -->
+      <section id="loadingView" class="hidden py-16 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm font-medium text-slate-600">Đang tải dữ liệu mới nhất từ trung tâm...</p>
+      </section>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboardView" class="hidden space-y-4 animate-fade pb-8">
+        <!-- Overdue / Status Alert Banner -->
+        <div id="alertBanner"></div>
+
+        <!-- Student Cards -->
+        <div id="studentCards" class="space-y-4"></div>
+
+        <!-- Payment History -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="receipt" class="w-4 h-4 text-emerald-600"></i>
+              <span>Lịch sử đóng học phí</span>
+            </h3>
+            <span id="txCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0 đợt</span>
+          </div>
+          <div id="paymentHistoryList" class="space-y-2"></div>
+        </div>
+
+        <p id="lastUpdatedLabel" class="text-center text-[11px] text-slate-400"></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg max-w-sm text-center"></div>
+
+  <script>
+    (function () {
+      // Nếu bạn đưa file này lên GitHub Pages, có thể dán sẵn link Google Apps Script (Web App) vào dòng dưới đây
+      // để phụ huynh vào thẳng trang mà không cần truyền ?api= trên đường dẫn:
+      const DEFAULT_API_URL = '';
+
+      const LS_API = 'hm_parent_api_url_v1';
+      const LS_PHONE = 'hm_parent_phone_v1';
+      const LS_PIN = 'hm_parent_pin_v1';
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function formatVND(v) {
+        return new Intl.NumberFormat('vi-VN').format(Number(v) || 0) + ' ₫';
+      }
+
+      function formatVNDate(iso) {
+        if (!iso) return '--/--/----';
+        const clean = String(iso).slice(0, 10);
+        if (clean.includes('/')) return clean;
+        const p = clean.split('-');
+        return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : clean;
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseISO(iso) {
+        const p = String(iso || todayISO()).slice(0, 10).split('-').map(Number);
+        return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+      }
+
+      function diffDays(fromISO, toISO) {
+        return Math.round((parseISO(toISO) - parseISO(fromISO)) / 86400000);
+      }
+
+      function getFinalFee(c) {
+        if (c.isExempt) return 0;
+        const pct = Math.max(0, Math.min(50, Number(c.discountPercent) || 0));
+        return Math.round((Number(c.tuitionFee) || 0) * (100 - pct) / 100);
+      }
+
+      function getEffectiveDueDate(c) {
+        const t = todayISO();
+        if (!c.isPaid) {
+          return parseISO(t) > parseISO(c.endDate) ? c.endDate : c.startDate;
+        }
+        return c.endDate;
+      }
+
+      function getRemainingDays(c) {
+        if (c.status === 'preserved') return Number(c.preservedDays) || 0;
+        if (c.status === 'completed') return 0;
+        return diffDays(todayISO(), getEffectiveDueDate(c));
+      }
+
+      function stripVN(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^a-zA-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`Đã sao chép ${label}`)).catch(() => showToast('Không thể sao chép'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(`Đã sao chép ${label}`);
+        }
+      }
+
+      function showView(name) {
+        document.getElementById('loginView').classList.toggle('hidden', name !== 'login');
+        document.getElementById('loadingView').classList.toggle('hidden', name !== 'loading');
+        document.getElementById('dashboardView').classList.toggle('hidden', name !== 'dashboard');
+        const hdr = document.getElementById('hdrActions');
+        if (name === 'dashboard') {
+          hdr.classList.remove('hidden');
+          hdr.classList.add('flex');
+        } else {
+          hdr.classList.add('hidden');
+          hdr.classList.remove('flex');
+        }
+      }
+
+      function getApiUrl() {
+        const inp = document.getElementById('inpApiUrl').value.trim();
+        return inp || localStorage.getItem(LS_API) || DEFAULT_API_URL || '';
+      }
+
+      function renderDashboard(data) {
+        const center = data.center || {};
+        document.getElementById('hdrCenterName').textContent = center.centerName || 'Hùng Music Academy';
+        document.getElementById('hdrCenterSub').textContent = `${center.centerSubtitle || 'Trung tâm Âm nhạc'} • Cổng Phụ Huynh`;
+
+        const students = data.students || [];
+        const history = data.paymentHistory || [];
+
+        // 1. Analyze overdue / due soon across all matched students
+        let maxOverdue = 0;
+        let minDueSoon = null;
+        let unpaidTotal = 0;
+        let unpaidCount = 0;
+
+        students.forEach(s => {
+          if (s.isDropped) return;
+          (s.courses || []).forEach(c => {
+            if (c.isExempt || c.status === 'preserved' || c.status === 'completed') return;
+            if (!c.isPaid) {
+              unpaidCount++;
+              unpaidTotal += getFinalFee(c);
+              const rem = getRemainingDays(c);
+              if (rem < 0) maxOverdue = Math.max(maxOverdue, Math.abs(rem));
+              else if (minDueSoon === null || rem < minDueSoon) minDueSoon = rem;
+            }
+          });
+        });
+
+        const alertEl = document.getElementById('alertBanner');
+        if (maxOverdue > 0) {
+          alertEl.innerHTML = `
+            <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-sm font-extrabold text-rose-800">Học phí đã quá hạn ${maxOverdue} ngày!</div>
+                <p class="text-xs text-rose-700">Hiện có <b>${unpaidCount} khóa</b> chưa hoàn tất học phí (tổng <b>${formatVND(unpaidTotal)}</b>). Quý phụ huynh vui lòng quét mã VietQR bên dưới để thanh toán.</p>
+              </div>
+            </div>`;
+        } else if (unpaidCount > 0) {
+          const dayNote = minDueSoon === 0 ? 'đến hạn hôm nay' : `còn ${minDueSoon} ngày đến hạn`;
+          alertEl.innerHTML = `
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-sm font-extrabold text-amber-900">Thông báo học phí khóa mới (${dayNote})</div>
+                <p class="text-xs text-amber-800">Tổng học phí cần thanh toán: <b>${formatVND(unpaidTotal)}</b>. Quý phụ huynh có thể chuyển khoản nhanh qua mã VietQR bên dưới.</p>
+              </div>
+            </div>`;
+        } else {
+          alertEl.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs font-bold text-emerald-800">Học phí hiện tại đã hoàn tất. Cảm ơn quý phụ huynh đã đồng hành!</div>
+            </div>`;
+        }
+
+        // 2. Render each student card
+        const cardsEl = document.getElementById('studentCards');
+        cardsEl.innerHTML = students.map((s) => {
+          const avatarHtml = s.avatarData
+            ? `<img src="${escapeHtml(s.avatarData)}" class="w-12 h-12 rounded-2xl object-cover border border-slate-200 shrink-0" />`
+            : `<div class="w-12 h-12 rounded-2xl ${s.isGroup ? 'bg-violet-100 text-violet-700' : (s.gender === 'male' ? 'bg-sky-100 text-sky-700' : 'bg-pink-100 text-pink-700')} flex items-center justify-center font-extrabold text-base shrink-0">
+                <i data-lucide="${s.isGroup ? 'users' : 'user'}" class="w-6 h-6"></i>
+              </div>`;
+
+          const membersHtml = (s.isGroup && Array.isArray(s.memberProfiles) && s.memberProfiles.length)
+            ? `<div class="pt-2 border-t border-slate-100 space-y-1.5">
+                <div class="text-[11px] font-bold text-slate-500 uppercase">Các học viên trong gia đình</div>
+                <div class="grid grid-cols-1 gap-1.5">
+                  ${s.memberProfiles.map(m => `
+                    <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+                      ${m.avatarData
+                        ? `<img src="${escapeHtml(m.avatarData)}" class="w-8 h-8 rounded-full object-cover shrink-0" />`
+                        : `<div class="w-8 h-8 rounded-full ${m.gender === 'male' ? 'bg-sky-100 text-sky-700' : 'bg-pink-100 text-pink-700'} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml((m.name || 'H').slice(0, 1).toUpperCase())}</div>`}
+                      <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(m.name)}</div>
+                        <div class="text-[11px] text-slate-500">${m.birthDate ? `NS: ${formatVNDate(m.birthDate)}` : ''}${m.progressNote ? ` • ${escapeHtml(m.progressNote)}` : ''}</div>
+                      </div>
+                    </div>`).join('')}
+                </div>
+              </div>` : '';
+
+          const schedText = [
+            Array.isArray(s.scheduleDays) && s.scheduleDays.length ? s.scheduleDays.join(', ') : '',
+            s.scheduleSlot || ''
+          ].filter(Boolean).join(' • ');
+
+          const att = Array.isArray(s.attendance) ? s.attendance : [];
+          const presentCnt = att.filter(a => a.status === 'present').length;
+          const absentCnt = att.filter(a => a.status === 'absent').length;
+          const makeupCnt = att.filter(a => a.status === 'makeup').length;
+          const owedMakeup = Math.max(0, absentCnt - makeupCnt);
+
+          const coursesHtml = (s.courses || []).slice().reverse().map((c) => {
+            const fee = getFinalFee(c);
+            const rem = getRemainingDays(c);
+            const isOverdue = !c.isExempt && !c.isPaid && c.status !== 'preserved' && c.status !== 'completed' && rem < 0;
+
+            let badge = '';
+            if (c.status === 'preserved') {
+              badge = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Bảo lưu (${c.preservedDays} ngày)</span>`;
+            } else if (c.isExempt) {
+              badge = `<span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold">Miễn học phí</span>`;
+            } else if (c.isPaid) {
+              badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Đã đóng học phí</span>`;
+            } else if (isOverdue) {
+              badge = `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Quá hạn ${Math.abs(rem)} ngày</span>`;
+            } else {
+              badge = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Chưa đóng HP</span>`;
+            }
+
+            let qrBlock = '';
+            if (!c.isPaid && !c.isExempt && c.status !== 'preserved' && center.bankId && center.bankAccount) {
+              const desc = stripVN(`HP ${s.fullName} ${c.courseName}`).slice(0, 50);
+              const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(center.bankId)}-${encodeURIComponent(center.bankAccount)}-compact2.png?amount=${fee}&addInfo=${encodeURIComponent(desc)}&accountName=${encodeURIComponent(center.bankAccountName || '')}`;
+              qrBlock = `
+                <div class="mt-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-center space-y-2">
+                  <div class="text-xs font-extrabold text-indigo-900">Quét mã VietQR để chuyển khoản học phí</div>
+                  <img src="${qrUrl}" alt="Mã VietQR" class="w-48 h-auto mx-auto rounded-xl border border-white shadow-xs bg-white p-1" />
+                  <div class="text-[11px] text-slate-700 space-y-0.5">
+                    <div><b>${escapeHtml(center.bankId)}</b> • STK: <b>${escapeHtml(center.bankAccount)}</b></div>
+                    ${center.bankAccountName ? `<div>Chủ TK: <b>${escapeHtml(center.bankAccountName)}</b></div>` : ''}
+                    <div>Nội dung CK: <b>${escapeHtml(desc)}</b></div>
+                  </div>
+                  <div class="flex items-center justify-center gap-2 pt-1">
+                    <button type="button" data-copy="${escapeHtml(center.bankAccount)}" data-copy-lbl="số tài khoản" class="copy-btn px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[11px] font-bold hover:bg-indigo-50">Chép STK</button>
+                    <button type="button" data-copy="${escapeHtml(desc)}" data-copy-lbl="nội dung chuyển khoản" class="copy-btn px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[11px] font-bold hover:bg-indigo-50">Chép nội dung CK</button>
+                  </div>
+                </div>`;
+            }
+
+            return `
+              <div class="p-3.5 rounded-xl border ${isOverdue ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200 bg-slate-50/50'} space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-bold text-sm text-slate-900">${escapeHtml(c.courseName)}</div>
+                  ${badge}
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600">
+                  <span>Thời gian: <b>${formatVNDate(c.startDate)} – ${formatVNDate(c.endDate)}</b></span>
+                  <span class="font-extrabold text-indigo-700">${c.isExempt ? 'Miễn HP' : formatVND(fee)}${c.discountPercent > 0 && !c.isExempt ? ` (-${c.discountPercent}%)` : ''}</span>
+                </div>
+                ${qrBlock}
+              </div>`;
+          }).join('');
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3">
+              <div class="flex items-center gap-3">
+                ${avatarHtml}
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h2 class="text-base font-extrabold text-slate-900 truncate">${escapeHtml(s.fullName)}</h2>
+                    ${s.isDropped ? '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Đã nghỉ học</span>' : ''}
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5 space-y-0.5">
+                    ${s.parentName ? `<div>👤 Phụ huynh: <b class="text-slate-700">${escapeHtml(s.parentName)}</b></div>` : ''}
+                    ${schedText ? `<div>📅 Lịch học: <b class="text-slate-700">${escapeHtml(schedText)}</b></div>` : ''}
+                    ${s.progressNote ? `<div>🎹 Bài đang học: <b class="text-indigo-700">${escapeHtml(s.progressNote)}</b></div>` : ''}
+                    ${(!s.isGroup && s.birthDate) ? `<div>🎂 Ngày sinh: ${formatVNDate(s.birthDate)}</div>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              ${membersHtml}
+
+              ${att.length ? `
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  <div class="p-2 rounded-xl bg-emerald-50 text-center">
+                    <div class="text-sm font-extrabold text-emerald-700">${presentCnt}</div>
+                    <div class="text-[10px] font-semibold text-emerald-700">Có mặt</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-rose-50 text-center">
+                    <div class="text-sm font-extrabold text-rose-700">${absentCnt}</div>
+                    <div class="text-[10px] font-semibold text-rose-700">Vắng</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-amber-50 text-center">
+                    <div class="text-sm font-extrabold text-amber-700">${owedMakeup}</div>
+                    <div class="text-[10px] font-semibold text-amber-700">Cần học bù</div>
+                  </div>
+                </div>` : ''}
+
+              <div class="space-y-2.5 pt-1">
+                <div class="text-[11px] font-bold text-slate-500 uppercase">Thông tin khóa học &amp; học phí</div>
+                ${coursesHtml || '<div class="text-xs text-slate-400 italic">Chưa có khóa học nào.</div>'}
+              </div>
+            </div>`;
+        }).join('');
+
+        // 3. Payment History
+        document.getElementById('txCountBadge').textContent = `${history.length} đợt`;
+        const txEl = document.getElementById('paymentHistoryList');
+        if (!history.length) {
+          txEl.innerHTML = '<div class="text-xs text-slate-400 italic py-2 text-center">Chưa có lịch sử giao dịch học phí được ghi nhận.</div>';
+        } else {
+          txEl.innerHTML = history.map(tx => {
+            const isRefund = tx.type === 'refund';
+            const dt = String(tx.date || '').replace('T', ' ').slice(0, 16);
+            return `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(tx.courseName || 'Học phí')}</div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(dt)}${tx.note ? ` • ${escapeHtml(tx.note)}` : ''}</div>
+                </div>
+                <div class="text-xs font-extrabold shrink-0 ${isRefund ? 'text-rose-600' : 'text-emerald-700'}">
+                  ${isRefund ? '-' : '+'}${formatVND(tx.amount)}
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        if (data.updatedAt) {
+          document.getElementById('lastUpdatedLabel').textContent =
+            `Dữ liệu đồng bộ lúc: ${String(data.updatedAt).replace('T', ' ').slice(0, 19)}`;
+        }
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.dataset.copy, btn.dataset.copyLbl));
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function doLookup(apiUrl, phone, pin, silentError) {
+        const errEl = document.getElementById('loginError');
+        errEl.classList.add('hidden');
+
+        if (!apiUrl || !apiUrl.startsWith('https://')) {
+          showView('login');
+          document.getElementById('apiConfigBox').classList.remove('hidden');
+          errEl.textContent = 'Chưa có đường dẫn kết nối trung tâm. Vui lòng mở đúng link giáo viên gửi qua Zalo hoặc dán link Google Apps Script ở mục Cài đặt kết nối.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        showView('loading');
+        try {
+          const ua = navigator.userAgent || '';
+          const detectDeviceLabel = /iPhone|iPad/i.test(ua) ? 'iPhone/iPad' : (/Android/i.test(ua) ? 'Android' : 'Máy tính');
+          const url = `${apiUrl}?action=parent_lookup&phone=${encodeURIComponent(phone)}&pin=${encodeURIComponent(pin)}&device=${encodeURIComponent(detectDeviceLabel)}`;
+          const res = await fetch(url, { method: 'GET' });
+          const json = await res.json();
+          if (!json.ok) {
+            showView('login');
+            if (!silentError) {
+              errEl.textContent = json.error || 'Đăng nhập không thành công.';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          localStorage.setItem(LS_API, apiUrl);
+          localStorage.setItem(LS_PHONE, phone);
+          localStorage.setItem(LS_PIN, pin);
+          renderDashboard(json);
+          showView('dashboard');
+        } catch (err) {
+          showView('login');
+          errEl.textContent = 'Không thể kết nối máy chủ trung tâm. Vui lòng kiểm tra mạng hoặc thử lại sau.';
+          errEl.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('btnToggleApiConfig').addEventListener('click', () => {
+        document.getElementById('apiConfigBox').classList.toggle('hidden');
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('inpPhone').value.trim();
+        const pin = document.getElementById('inpPin').value.trim();
+        const apiUrl = getApiUrl();
+        doLookup(apiUrl, phone, pin, false);
+      });
+
+      document.getElementById('btnRefresh').addEventListener('click', () => {
+        const api = localStorage.getItem(LS_API) || DEFAULT_API_URL;
+        const phone = localStorage.getItem(LS_PHONE) || '';
+        const pin = localStorage.getItem(LS_PIN) || '';
+        if (api && phone && pin) doLookup(api, phone, pin, false);
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        localStorage.removeItem(LS_PHONE);
+        localStorage.removeItem(LS_PIN);
+        document.getElementById('inpPhone').value = '';
+        document.getElementById('inpPin').value = '';
+        showView('login');
+      });
+
+      // Init from URL query (?api=...&p=...&pin=...) or saved localStorage session
+      const params = new URLSearchParams(window.location.search);
+      const qApi = params.get('api') || '';
+      const qPhone = params.get('p') || params.get('phone') || '';
+      const qPin = params.get('pin') || '';
+
+      if (qApi && qApi.startsWith('https://')) {
+        localStorage.setItem(LS_API, qApi);
+      }
+
+      const activeApi = qApi || localStorage.getItem(LS_API) || DEFAULT_API_URL;
+      if (activeApi) {
+        document.getElementById('inpApiUrl').value = activeApi;
+      }
+
+      if (qPhone) document.getElementById('inpPhone').value = qPhone;
+      if (qPin) document.getElementById('inpPin').value = qPin;
+
+      // Strip sensitive query params from address bar after capturing
+      if (qPhone || qPin || qApi) {
+        try { window.history.replaceState({}, document.title, window.location.pathname); } catch (_) {}
+      }
+
+      if (activeApi && qPhone && qPin) {
+        doLookup(activeApi, qPhone, qPin, false);
+      } else {
+        const savedPhone = localStorage.getItem(LS_PHONE) || '';
+        const savedPin = localStorage.getItem(LS_PIN) || '';
+        if (activeApi && savedPhone && savedPin) {
+          document.getElementById('inpPhone').value = savedPhone;
+          document.getElementById('inpPin').value = savedPin;
+          doLookup(activeApi, savedPhone, savedPin, true);
+        } else {
+          showView('login');
+        }
+      }
+
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
