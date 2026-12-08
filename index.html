@@ -408,7 +408,9 @@
                   <div class="text-xs text-slate-500 mt-0.5 space-y-0.5">
                     ${s.parentName ? `<div>👤 Phụ huynh: <b class="text-slate-700">${escapeHtml(s.parentName)}</b></div>` : ''}
                     ${schedText ? `<div>📅 Lịch học: <b class="text-slate-700">${escapeHtml(schedText)}</b></div>` : ''}
-                    ${s.progressNote ? `<div>🎹 Bài đang học: <b class="text-indigo-700">${escapeHtml(s.progressNote)}</b></div>` : ''}
+                    ${s.level ? `<div>🎓 Trình độ: <b class="text-indigo-700">${escapeHtml(s.level)}</b></div>` : ''}
+                    ${s.progressNote ? `<div>🎹 Bài học hiện tại: <b class="text-teal-700">${escapeHtml(s.progressNote)}</b></div>` : ''}
+                    ${s.recitalPiece ? `<div>🏆 Bài dự thi cuối năm: <b class="text-amber-700">${escapeHtml(s.recitalPiece)}</b></div>` : ''}
                     ${(!s.isGroup && s.birthDate) ? `<div>🎂 Ngày sinh: ${formatVNDate(s.birthDate)}</div>` : ''}
                   </div>
                 </div>
@@ -429,6 +431,21 @@
                   <div class="p-2 rounded-xl bg-amber-50 text-center">
                     <div class="text-sm font-extrabold text-amber-700">${owedMakeup}</div>
                     <div class="text-[10px] font-semibold text-amber-700">Cần học bù</div>
+                  </div>
+                </div>` : ''}
+
+              ${Array.isArray(s.lessonHistory) && s.lessonHistory.length ? `
+                <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                  <div class="text-[11px] font-bold text-slate-500 uppercase">Lịch sử các bài đã học (${s.lessonHistory.length} bài)</div>
+                  <div class="space-y-1 max-h-40 overflow-y-auto">
+                    ${s.lessonHistory.slice().reverse().map(l => `
+                      <div class="flex items-start justify-between gap-2 p-2 rounded-xl bg-teal-50/60 border border-teal-100 text-xs">
+                        <div class="min-w-0">
+                          <div class="font-bold text-slate-800">${escapeHtml(l.title || '')}</div>
+                          ${l.note ? `<div class="text-[11px] text-slate-500">${escapeHtml(l.note)}</div>` : ''}
+                        </div>
+                        <span class="text-[10px] font-semibold text-teal-700 shrink-0">${formatVNDate(l.date)}</span>
+                      </div>`).join('')}
                   </div>
                 </div>` : ''}
 
